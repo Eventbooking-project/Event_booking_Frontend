@@ -1,0 +1,220 @@
+/**
+ * Home page (featured events + category chips) and Events page (search, filter, sort, paging).
+ */
+(function () {
+  'use strict';
+
+  const page = document.body.dataset.page;
+  if (page !== 'home' && page !== 'events') return;
+
+  const { escapeHtml, eventCard, skeletonCards, emptyState, icon } = UI;
+
+  const errorState = (retryId) =>
+    emptyState({
+      iconName: 'alert',
+      title: 'We couldn’t load events',
+      text: 'Please check your connection and make sure the server is running.',
+      actionHtml: `<button type="button" class="btn btn-primary" id="${retryId}">Try again</button>`,
+    });
+
+  /* ------------------------------ Home ------------------------------ */
+  async function initHome() {
+    const grid = document.getElementById('featured-events');
+    const chips = document.getElementById('category-chips');
+    const newsletter = document.getElementById('newsletter-form');
+
+    if (Auth.isLoggedIn()) {
+      const cta = document.getElementById('cta-btn');
+      if (cta) { cta.textContent = 'Browse events'; cta.href = 'events.html'; }
+    }
+
+    API.events.categories()
+      .then((res) => {
+        chips.innerHTML = res.data
+          .map((c) => `<a class="chip" href="events.html?category=${encodeURIComponent(c)}">${escapeHtml(c)}</a>`)
+          .join('');
+      })
+      .catch(() => { chips.innerHTML = ''; });
+
+    const load = async () => {
+      grid.innerHTML = skeletonCards(6);
+      try {
+        const res = await API.events.explore();
+        grid.innerHTML = res.data.featured.length
+          ? res.data.featured.map(eventCard).join('')
+          : `<div style="grid-column:1/-1">${emptyState({ iconName: 'calendar', title: 'No upcoming events yet', text: 'Check back soon. New events are added regularly.' })}</div>`;
+        if (grid.dataset.sliderBound) return;
+        grid.dataset.sliderBound = 'true';
+        const scrollCards = (direction) => {
+          const card = grid.querySelector('.event-card');
+          if (card) grid.scrollBy({ left: direction * (card.getBoundingClientRect().width + 24), behavior: 'smooth' });
+        };
+        document.getElementById('featured-prev').addEventListener('click', () => scrollCards(-1));
+        document.getElementById('featured-next').addEventListener('click', () => scrollCards(1));
+      } catch (err) {
+        grid.innerHTML = `<div style="grid-column:1/-1">${errorState('retry-home')}</div>`;
+        document.getElementById('retry-home').addEventListener('click', load);
+      }
+    };
+    load();
+
+    if (newsletter) {
+      newsletter.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const email = newsletter.elements.email.value.trim();
+        const status = document.getElementById('newsletter-status');
+        const submit = newsletter.querySelector('[type="submit"]');
+        status.textContent = '';
+        if (newsletter.elements.website.value) {
+          status.textContent = 'Please leave the hidden field empty.';
+          return;
+        }
+        submit.disabled = true;
+        submit.classList.add('loading');
+        try {
+          await API.contact.create({
+            name: 'Newsletter subscriber',
+            email,
+            subject: 'Newsletter signup',
+            message: 'Please add this email address to the Bookvent event newsletter.',
+          });
+          newsletter.reset();
+          status.textContent = 'Thanks — your newsletter request has been received.';
+        } catch (err) {
+          status.textContent = err.message;
+        } finally {
+          submit.disabled = false;
+          submit.classList.remove('loading');
+        }
+      });
+    }
+  }
+
+  /* ----------------------------- Events ----------------------------- */
+  async function initEvents() {
+    const grid = document.getElementById('event-grid');
+    const info = document.getElementById('results-info');
+    const pager = document.getElementById('pagination');
+    const fSearch = document.getElementById('f-search');
+    const fCategory = document.getElementById('f-category');
+    const fSort = document.getElementById('f-sort');
+    const fClear = document.getElementById('f-clear');
+
+    const state = {
+      search: UI.param('search') || '',
+      category: UI.param('category') || '',
+      sort: UI.param('sort') || 'date_asc',
+      page: Math.max(1, parseInt(UI.param('page'), 10) || 1),
+    };
+    const LIMIT = 9;
+    let requestId = 0;
+
+    fSearch.value = state.search;
+    fSort.value = state.sort;
+    document.getElementById('filters').addEventListener('submit', (e) => e.preventDefault());
+
+    try {
+      const cats = await API.events.categories();
+      fCategory.insertAdjacentHTML(
+        'beforeend',
+        cats.data.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('')
+      );
+      fCategory.value = state.category;
+    } catch { /* the list still works without the category filter */ }
+
+    const syncUrl = () => {
+      const q = new URLSearchParams();
+      if (state.search) q.set('search', state.search);
+      if (state.category) q.set('category', state.category);
+      if (state.sort !== 'date_asc') q.set('sort', state.sort);
+      if (state.page > 1) q.set('page', state.page);
+      const qs = q.toString();
+      history.replaceState(null, '', qs ? `?${qs}` : location.pathname);
+    };
+
+    const hasFilters = () => Boolean(state.search || state.category);
+
+    function renderPager(meta) {
+      if (meta.totalPages <= 1) { pager.innerHTML = ''; return; }
+      const pages = [];
+      const start = Math.max(1, Math.min(meta.page - 2, meta.totalPages - 4));
+      const end = Math.min(meta.totalPages, start + 4);
+      for (let p = start; p <= end; p++) {
+        pages.push(`<button type="button" class="page-btn" data-page="${p}" ${p === meta.page ? 'aria-current="page"' : ''} aria-label="Page ${p}">${p}</button>`);
+      }
+      pager.innerHTML = `
+        <button type="button" class="page-btn" data-page="${meta.page - 1}" ${meta.page <= 1 ? 'disabled' : ''}>${icon('arrowLeft', 16)} Prev</button>
+        ${pages.join('')}
+        <button type="button" class="page-btn" data-page="${meta.page + 1}" ${meta.page >= meta.totalPages ? 'disabled' : ''}>Next ${icon('arrowRight', 16)}</button>`;
+    }
+
+    async function load({ scroll = false } = {}) {
+      const myRequest = ++requestId;
+      syncUrl();
+      fClear.hidden = !hasFilters();
+      grid.innerHTML = skeletonCards(6);
+      pager.innerHTML = '';
+      info.textContent = 'Loading events…';
+
+      try {
+        const res = await API.events.list({ ...state, limit: LIMIT });
+        if (myRequest !== requestId) return; // a newer search replaced this one
+
+        const { meta } = res;
+        if (state.page > meta.totalPages) { state.page = meta.totalPages; return load(); }
+
+        if (!res.data.length) {
+          info.textContent = '';
+          grid.innerHTML = `<div style="grid-column:1/-1">${emptyState({
+            iconName: 'search',
+            title: hasFilters() ? 'No events match your search' : 'No upcoming events yet',
+            text: hasFilters() ? 'Try a different keyword or clear the filters.' : 'Please check back soon.',
+            actionHtml: hasFilters() ? '<button type="button" class="btn btn-primary" id="empty-clear">Clear filters</button>' : '',
+          })}</div>`;
+          const btn = document.getElementById('empty-clear');
+          if (btn) btn.addEventListener('click', clearFilters);
+          return;
+        }
+
+        const from = (meta.page - 1) * meta.limit + 1;
+        info.textContent = `Showing ${from}–${from + res.data.length - 1} of ${meta.total} event${meta.total === 1 ? '' : 's'}`;
+        grid.innerHTML = res.data.map(eventCard).join('');
+        renderPager(meta);
+        if (scroll) document.querySelector('.toolbar').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } catch (err) {
+        if (myRequest !== requestId) return;
+        info.textContent = '';
+        grid.innerHTML = `<div style="grid-column:1/-1">${errorState('retry-events')}</div>`;
+        document.getElementById('retry-events').addEventListener('click', () => load());
+      }
+    }
+
+    function clearFilters() {
+      state.search = '';
+      state.category = '';
+      state.page = 1;
+      fSearch.value = '';
+      fCategory.value = '';
+      load();
+    }
+
+    fSearch.addEventListener('input', UI.debounce(() => {
+      state.search = fSearch.value.trim();
+      state.page = 1;
+      load();
+    }, 350));
+    fCategory.addEventListener('change', () => { state.category = fCategory.value; state.page = 1; load(); });
+    fSort.addEventListener('change', () => { state.sort = fSort.value; state.page = 1; load(); });
+    fClear.addEventListener('click', clearFilters);
+    pager.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-page]');
+      if (!btn || btn.disabled) return;
+      state.page = Number(btn.dataset.page);
+      load({ scroll: true });
+    });
+
+    load();
+  }
+
+  UI.onReady(page === 'home' ? initHome : initEvents);
+})();

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Events · Bookvent</title>
+  <meta name="description" content="Search and filter upcoming events, then book your tickets.">
+  <link rel="icon" href="images/bookvent-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/events.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="events">
+  <header id="site-header"></header>
+
+  <main id="main" class="container">
+    <div class="page-header">
+      <h1>Discover events</h1>
+      <p>Find something worth showing up for.</p>
+    </div>
+
+    <form class="toolbar" id="filters" role="search" autocomplete="off">
+      <div class="search-box">
+        <span data-icon="search" data-size="18"></span>
+        <label class="sr-only" for="f-search">Search events</label>
+        <input type="search" id="f-search" placeholder="Search by name or topic">
+      </div>
+      <div>
+        <label class="sr-only" for="f-category">Category</label>
+        <select id="f-category"><option value="">All categories</option></select>
+      </div>
+      <div>
+        <label class="sr-only" for="f-sort">Sort by</label>
+        <select id="f-sort">
+          <option value="date_asc">Soonest first</option>
+          <option value="date_desc">Latest first</option>
+          <option value="price_asc">Price: low to high</option>
+          <option value="price_desc">Price: high to low</option>
+        </select>
+      </div>
+      <button type="button" class="btn btn-ghost" id="f-clear">Clear</button>
+    </form>
+
+    <p class="results-info" id="results-info" aria-live="polite"></p>
+    <div class="event-grid" id="event-grid"></div>
+    <nav class="pagination" id="pagination" aria-label="Pagination"></nav>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/events.js"></script>
+</body>
+</html>

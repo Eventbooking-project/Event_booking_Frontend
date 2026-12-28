@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bookvent · Discover and book events</title>
+  <meta name="description" content="Explore workshops, seminars, bootcamps, conferences, meetups and festivals with Bookvent.">
+  <link rel="icon" href="images/bookvent-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/events.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="home">
+  <header id="site-header"></header>
+
+  <main id="main">
+    <section class="hero" data-reveal>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <span class="hero-eyebrow">Workshops · Seminars · Bootcamps · Conferences · Meetups · Festivals</span>
+          <h1>Find your next <span>great night out.</span></h1>
+          <p class="lead">Find workshops, seminars and conferences that help you learn, connect and discover something new.</p>
+          <form class="hero-search home-search" action="explore.html" method="get" role="search">
+            <label class="search-field">
+              <span data-icon="search" data-size="20"></span>
+              <span class="sr-only">Search events</span>
+              <input type="search" name="search" placeholder="Search workshops or events" autocomplete="off">
+            </label>
+            <label class="sr-only" for="home-category">Category</label>
+            <select id="home-category" name="category">
+              <option value="">Any category</option><option>Education</option><option>Technology</option><option>Business</option><option>Music</option><option>Sports</option><option>Arts &amp; Culture</option><option>Food &amp; Drink</option><option>Community</option>
+            </select>
+            <label class="sr-only" for="home-date">Event date</label>
+            <input id="home-date" type="date" name="dateFrom" aria-label="Event date">
+            <button type="submit" class="btn btn-primary btn-lg">Search</button>
+          </form>
+        </div>
+        <div class="hero-visual">
+          <img src="images/events/business.jpg" alt="Participants collaborating during a workshop" fetchpriority="high">
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div><h2>Browse by category</h2><p>Jump straight to what you love.</p></div>
+        </div>
+        <div class="chips" id="category-chips" aria-label="Event categories"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div><h2>Upcoming events</h2><p>Don't miss out. Seats go fast.</p></div>
+          <div class="slider-controls">
+            <a class="link-arrow" href="explore.html">View all <span data-icon="arrowRight" data-size="16"></span></a>
+            <button type="button" class="icon-btn" id="featured-prev" aria-label="Previous featured events"><span data-icon="arrowLeft"></span></button>
+            <button type="button" class="icon-btn" id="featured-next" aria-label="Next featured events"><span data-icon="arrowRight"></span></button>
+          </div>
+        </div>
+        <div class="event-grid featured-slider" id="featured-events" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section testimonials" data-reveal>
+      <div class="container">
+        <div class="section-head"><div><h2>Good plans, good stories.</h2><p>Made for the moments that bring people together.</p></div></div>
+        <div class="testimonial-grid">
+          <blockquote><p>“A great way to discover local events I would have missed.”</p><cite>— Bookvent attendee</cite></blockquote>
+          <blockquote><p>“Clear event details made booking our group tickets simple.”</p><cite>— Community member</cite></blockquote>
+          <blockquote><p>“I found a workshop that turned a free evening into a new hobby.”</p><cite>— Bookvent attendee</cite></blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section class="section newsletter-section" data-reveal>
+      <div class="container newsletter-band">
+        <div><p class="eyebrow">A good plan in your inbox</p><h2>Get the Bookvent shortlist.</h2><p>Occasional event picks and updates. No noise.</p></div>
+        <form id="newsletter-form" class="newsletter-form">
+          <label class="sr-only" for="newsletter-email">Your email address</label>
+          <input id="newsletter-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+          <button class="btn btn-light" type="submit">Sign me up</button>
+          <div class="honeypot" aria-hidden="true"><label for="newsletter-website">Leave empty</label><input id="newsletter-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+          <p id="newsletter-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head"><div><h2>How it works</h2><p>From browsing to booked in three steps.</p></div></div>
+        <div class="steps">
+          <div class="step"><div class="step-num" data-icon="search" data-size="22"></div><h3>1. Discover</h3><p>Search by name or location, filter by category and sort by date or price.</p></div>
+          <div class="step"><div class="step-num" data-icon="ticket" data-size="22"></div><h3>2. Pick your tickets</h3><p>Choose how many seats you need. We show live availability so there are no surprises.</p></div>
+          <div class="step"><div class="step-num" data-icon="checkCircle" data-size="22"></div><h3>3. Get confirmed</h3><p>Receive a booking reference instantly and manage everything from My bookings.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-band">
+          <div><h2>Ready to join the fun?</h2><p>Create a free account to start booking in under a minute.</p></div>
+          <a class="btn btn-light btn-lg" href="register.html" id="cta-btn">Create free account</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/events.js"></script>
+</body>
+</html>

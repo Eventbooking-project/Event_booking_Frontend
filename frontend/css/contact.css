@@ -1,0 +1,199 @@
+.contact-page {
+  padding-bottom: 56px;
+}
+.contact-page .page-header {
+  padding-top: 48px;
+}
+.contact-page .page-header h1 {
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+}
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(300px, 0.8fr);
+  gap: 28px;
+  align-items: start;
+}
+.contact-form-panel,
+.contact-info-card {
+  padding: 30px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+.contact-form-panel h2,
+.contact-info-card h2 {
+  margin-bottom: 8px;
+  font-size: 1.35rem;
+}
+.contact-form-panel > p {
+  margin-bottom: 24px;
+}
+.contact-form-panel form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 18px;
+}
+.contact-form-panel .field[data-field="subject"],
+.contact-form-panel .field[data-field="message"] {
+  grid-column: 1 / -1;
+}
+.contact-form-panel textarea {
+  min-height: 150px;
+}
+.contact-form-panel .btn {
+  justify-self: start;
+}
+.honeypot {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+.contact-details {
+  display: grid;
+  gap: 16px;
+}
+.contact-info-card {
+  padding: 26px;
+}
+.contact-info-card .eyebrow {
+  margin-bottom: 6px;
+}
+.contact-detail {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-top: 20px;
+}
+.contact-detail > span {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  border-radius: 12px;
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+.contact-detail small {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-weight: 700;
+}
+.contact-detail strong,
+.contact-detail a {
+  color: var(--text);
+  font-size: 0.94rem;
+  line-height: 1.5;
+}
+.contact-placeholder-note {
+  margin: 20px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+.map-placeholder {
+  display: flex;
+  min-height: 190px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius);
+  text-align: center;
+  background: linear-gradient(135deg, #f3f2ff, #fff4ef);
+}
+.map-pin {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 12px;
+  border-radius: 50%;
+  color: var(--primary);
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+}
+.map-placeholder p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.contact-social {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-2);
+  font-weight: 700;
+}
+.contact-social a {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--primary);
+}
+.contact-form-panel .contact-feedback {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 13px 15px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.contact-form-panel .contact-feedback[hidden] {
+  display: none;
+}
+.contact-feedback .feedback-icon {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  margin-top: 1px;
+}
+.contact-feedback .feedback-icon .icon {
+  width: 19px;
+  height: 19px;
+}
+.contact-form-panel .contact-feedback.alert-success {
+  color: #166534;
+  background: #dcfce7;
+  border-color: #86efac;
+}
+.contact-form-panel .contact-feedback.alert-error {
+  color: #991b1b;
+  background: #fee2e2;
+  border-color: #fecaca;
+}
+.contact-feedback .feedback-message {
+  min-width: 0;
+}
+
+@media (max-width: 820px) {
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .contact-form-panel,
+  .contact-info-card {
+    padding: 22px;
+  }
+  .contact-form-panel form {
+    grid-template-columns: 1fr;
+  }
+  .contact-form-panel .field[data-field="subject"],
+  .contact-form-panel .field[data-field="message"] {
+    grid-column: auto;
+  }
+}

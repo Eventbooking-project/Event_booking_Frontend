@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Explore events · Bookvent</title>
+  <meta name="description" content="Explore featured, trending, free and upcoming events with Bookvent.">
+  <link rel="icon" href="images/bookvent-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/events.css">
+  <link rel="stylesheet" href="css/explore.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="explore">
+  <header id="site-header"></header>
+
+  <main id="main">
+    <section class="explore-hero">
+      <div class="container">
+        <p class="hero-eyebrow">Good things happen when you show up</p>
+        <h1>Find your next <span>great night out.</span></h1>
+        <p class="explore-lead">Find workshops, seminars, bootcamps, conferences, meetups and festivals worth making time for.</p>
+        <form class="explore-search" id="explore-search" role="search">
+          <label class="sr-only" for="explore-keyword">Search workshops or events</label>
+          <span data-icon="search" data-size="20"></span>
+          <input id="explore-keyword" name="search" type="search" placeholder="Search workshops or events" autocomplete="off">
+          <button class="btn btn-primary btn-lg" type="submit">Find events</button>
+        </form>
+        <div class="quick-filters" aria-label="Quick filters">
+          <span>Popular:</span>
+          <button type="button" class="chip" data-quick="today">Today</button>
+          <button type="button" class="chip" data-quick="weekend">This weekend</button>
+          <button type="button" class="chip" data-quick="free">Free</button>
+          <button type="button" class="chip" data-category="Education">Education</button>
+          <button type="button" class="chip" data-category="Business">Business</button>
+          <button type="button" class="chip" data-category="Music">Music</button>
+          <button type="button" class="chip" data-category="Technology">Tech</button>
+          <button type="button" class="chip" data-category="Food &amp; Drink">Food &amp; drink</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="container explore-shell">
+      <aside class="filter-sidebar" id="filter-sheet" aria-labelledby="filter-title">
+        <div class="filter-head">
+          <div><p class="eyebrow">Make it yours</p><h2 id="filter-title">Filters</h2></div>
+          <button type="button" class="icon-btn filter-close" id="close-filters" aria-label="Close filters"><span data-icon="x"></span></button>
+        </div>
+        <form id="explore-filters">
+          <div class="field">
+            <label for="filter-category">Category</label>
+            <select id="filter-category" name="category"><option value="">All categories</option></select>
+          </div>
+          <fieldset class="filter-fieldset">
+            <legend>Date range</legend>
+            <div class="filter-date-row">
+              <label for="filter-from">From</label><input id="filter-from" name="dateFrom" type="date">
+              <label for="filter-to">To</label><input id="filter-to" name="dateTo" type="date">
+            </div>
+          </fieldset>
+          <fieldset class="filter-fieldset">
+            <legend>Ticket price</legend>
+            <div class="filter-price-row">
+              <label><span class="sr-only">Minimum price</span><input id="filter-min" name="minPrice" type="number" min="0" max="100000" step="1" placeholder="Min $"></label>
+              <label><span class="sr-only">Maximum price</span><input id="filter-max" name="maxPrice" type="number" min="0" max="100000" step="1" placeholder="Max $"></label>
+            </div>
+            <label class="check-row" for="filter-free"><input id="filter-free" name="free" type="checkbox"> Only free events</label>
+          </fieldset>
+          <div class="field">
+            <label for="filter-location">Location</label>
+            <input id="filter-location" name="location" type="search" maxlength="100" placeholder="City or venue">
+          </div>
+          <div class="filter-actions">
+            <button type="button" class="btn btn-ghost" id="reset-filters">Reset</button>
+            <button type="submit" class="btn btn-primary">Apply filters</button>
+          </div>
+        </form>
+      </aside>
+      <div class="filter-backdrop" id="filter-backdrop" hidden></div>
+
+      <div class="explore-content">
+        <section class="section explore-section" data-reveal aria-labelledby="featured-title">
+          <div class="section-head"><div><p class="eyebrow">Handpicked for you</p><h2 id="featured-title">Featured events</h2></div></div>
+          <div class="event-grid explore-featured" id="explore-featured" aria-live="polite"></div>
+        </section>
+
+        <section class="section explore-section" data-reveal aria-labelledby="trending-title">
+          <div class="section-head"><div><p class="eyebrow">What people are booking</p><h2 id="trending-title">Trending now</h2></div></div>
+          <div class="event-grid" id="explore-trending" aria-live="polite"></div>
+        </section>
+
+        <section class="section explore-section" data-reveal aria-labelledby="week-title">
+          <div class="section-head"><div><p class="eyebrow">Coming up soon</p><h2 id="week-title">Happening this week</h2></div></div>
+          <div class="event-grid" id="explore-week" aria-live="polite"></div>
+        </section>
+
+        <section class="section explore-section" data-reveal aria-labelledby="categories-title">
+          <div class="section-head"><div><p class="eyebrow">Find your kind of fun</p><h2 id="categories-title">Browse by category</h2></div></div>
+          <div class="category-tiles" id="explore-categories"></div>
+        </section>
+
+        <section class="section explore-section" data-reveal aria-labelledby="free-title">
+          <div class="section-head"><div><p class="eyebrow">Good times, no ticket cost</p><h2 id="free-title">Free events</h2></div></div>
+          <div class="event-grid" id="explore-free" aria-live="polite"></div>
+        </section>
+
+        <section class="section explore-section all-events" id="all-events" data-reveal aria-labelledby="results-title">
+          <div class="section-head results-heading">
+            <div><p class="eyebrow">Your shortlist</p><h2 id="results-title">All upcoming events</h2></div>
+            <div class="results-controls">
+              <button type="button" class="btn btn-secondary mobile-filter-trigger" id="open-filters" aria-controls="filter-sheet" aria-expanded="false"><span data-icon="filter"></span> Filters</button>
+              <label class="sr-only" for="explore-sort">Sort events</label>
+              <select id="explore-sort" aria-label="Sort events">
+                <option value="date_asc">Soonest first</option>
+                <option value="date_desc">Latest first</option>
+                <option value="price_asc">Price: low to high</option>
+                <option value="price_desc">Price: high to low</option>
+              </select>
+              <div class="view-toggle" role="group" aria-label="Event layout">
+                <button type="button" data-view="grid" aria-pressed="true" aria-label="Grid view"><span data-icon="grid"></span></button>
+                <button type="button" data-view="list" aria-pressed="false" aria-label="List view"><span data-icon="list"></span></button>
+              </div>
+            </div>
+          </div>
+          <p class="results-info" id="explore-results-info" aria-live="polite"></p>
+          <div class="event-grid" id="explore-results" aria-live="polite"></div>
+          <button type="button" class="btn btn-secondary load-more" id="explore-more" hidden>Load more events</button>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/explore.js"></script>
+</body>
+</html>

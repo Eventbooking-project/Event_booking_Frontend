@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" fill="none">
+  <defs>
+    <linearGradient id="ticket-face" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3249d2"/>
+      <stop offset=".62" stop-color="#5a45d7"/>
+      <stop offset="1" stop-color="#a44bd0"/>
+    </linearGradient>
+    <linearGradient id="ticket-stub" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ef8c20"/>
+      <stop offset="1" stop-color="#b54a48"/>
+    </linearGradient>
+    <linearGradient id="lamp" x1="0" y1="0" x2=".8" y2="1">
+      <stop stop-color="#687a98"/>
+      <stop offset="1" stop-color="#2f405f"/>
+    </linearGradient>
+    <filter id="ticket-shadow" x="-.2" y="-.3" width="1.5" height="1.7">
+      <feDropShadow dx="0" dy="20" stdDeviation="18" flood-color="#080c24" flood-opacity=".4"/>
+    </filter>
+  </defs>
+  <circle cx="97" cy="112" r="5" fill="#ffb02e" opacity=".75"/>
+  <circle cx="665" cy="214" r="7" fill="#ff8c43" opacity=".5"/>
+  <circle cx="111" cy="358" r="4" fill="#35b8e9" opacity=".7"/>
+  <circle cx="617" cy="399" r="5" fill="#b28bff" opacity=".65"/>
+  <path d="m167 118 51 5 69 173H138z" fill="#ffb02e" opacity=".13"/>
+  <path d="m541 112 57-3 45 191H503z" fill="#4fc8ff" opacity=".13"/>
+  <g transform="translate(168 43) rotate(-12 224 174)" filter="url(#ticket-shadow)">
+    <path d="M37 67h402a23 23 0 0 1 23 23v49a22 22 0 0 0 0 44v53a23 23 0 0 1-23 23H37a23 23 0 0 1-23-23v-53a22 22 0 0 0 0-44V90a23 23 0 0 1 23-23Z" transform="translate(9 12)" fill="#171a45" stroke="#9ba8ff" stroke-opacity=".34" stroke-width="2"/>
+    <path d="M37 67h402a23 23 0 0 1 23 23v49a22 22 0 0 0 0 44v53a23 23 0 0 1-23 23H37a23 23 0 0 1-23-23v-53a22 22 0 0 0 0-44V90a23 23 0 0 1 23-23Z" fill="url(#ticket-face)" stroke="#a8b7ff" stroke-opacity=".55" stroke-width="2"/>
+    <path d="M345 67h94a23 23 0 0 1 23 23v49a22 22 0 0 0 0 44v53a23 23 0 0 1-23 23h-94Z" fill="url(#ticket-stub)"/>
+    <path d="M345 78v17m0 14v17m0 14v17m0 14v17m0 14v17m0 14v17m0 14v8" stroke="#fff" stroke-opacity=".5" stroke-dasharray="3 5" stroke-width="2"/>
+    <text x="49" y="106" fill="#c6d9ff" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="2">OFFICIAL PASS</text>
+    <text x="49" y="153" fill="#fff" font-family="Arial,sans-serif" font-size="29" font-weight="700">Festival</text>
+    <text x="49" y="187" fill="#fff" font-family="Arial,sans-serif" font-size="29" font-weight="700">Ticket</text>
+    <text x="49" y="239" fill="#e1ddff" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="1.5">VIP ACCESS · BOOKVENT</text>
+    <rect x="234" y="125" width="91" height="91" rx="12" fill="#fff"/>
+    <g fill="#191c37" transform="translate(247 138)">
+      <path d="M0 0h27v27H0zm5 5v17h17V5zM50 0h27v27H50zm5 5v17h17V5zM0 50h27v27H0zm5 5v17h17V55zM36 0h8v8h-8zM36 14h8v8h-8zM50 36h8v8h-8zM64 36h13v8H64zM36 50h8v8h-8zM50 50h8v8h-8zM64 50h13v8H64zM36 64h8v13h-8zM50 64h8v13h-8zM64 64h13v8H64z"/>
+    </g>
+    <text x="380" y="146" fill="#fff" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="2" transform="rotate(-90 380 146)">EVENT TICKET</text>
+    <path d="M380 170h54m-54 10h54m-54 10h54m-54 10h54m-54 10h54m-54 10h54" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+  </g>
+  <g transform="translate(544 313) rotate(-7)">
+    <rect y="17" width="82" height="74" rx="17" fill="#fafbff" stroke="#c6caff" stroke-width="3"/>
+    <path d="M21 5v20m39-20v20" stroke="#b09bff" stroke-width="9" stroke-linecap="round"/>
+    <rect x="14" y="39" width="14" height="14" rx="4" fill="#79c5ff"/>
+    <rect x="35" y="39" width="14" height="14" rx="4" fill="#7770ed"/>
+    <rect x="56" y="39" width="14" height="14" rx="4" fill="#79c5ff"/>
+    <circle cx="75" cy="80" r="23" fill="#ff831e" stroke="#fff" stroke-width="4"/>
+    <path d="M75 66v15l9 5" stroke="#fff" stroke-linecap="round" stroke-width="4"/>
+  </g>
+  <g transform="translate(85 303)">
+    <rect width="83" height="69" rx="17" fill="#151d44" stroke="#53608e" stroke-opacity=".7" stroke-width="2"/>
+    <path d="M21 51V36m16 15V22m16 29V31m16 20V16" stroke="#45b7f5" stroke-width="5" stroke-linecap="round"/>
+    <path d="M21 51v-7m16 7v-8m16 8v-6m16 6v-8" stroke="#ff9a32" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <circle cx="445" cy="380" r="11" fill="#43c7f5"/>
+  <circle cx="376" cy="419" r="8" fill="#c47bff"/>
+  <path d="m447 58 6 16 16 6-16 5-6 16-5-16-16-5 16-6z" fill="#ffb51f"/>
+  <path d="M190 174q13-20 27-4t27-5" stroke="#fc62c1" stroke-linecap="round" stroke-width="5"/>
+  <g transform="translate(198 38) rotate(25)">
+    <rect x="12" width="23" height="16" rx="7" fill="#647790"/>
+    <path d="M8 14h31l13 27a17 17 0 0 1-15 25h-9A17 17 0 0 1 12 41Z" fill="url(#lamp)" stroke="#8ba0bd" stroke-width="2"/>
+    <path d="M15 44q13-8 29 1a15 15 0 0 1-8 17h-9a15 15 0 0 1-12-18Z" fill="#ffb32b"/>
+  </g>
+  <g transform="translate(557 22) rotate(-25)">
+    <rect x="12" width="23" height="16" rx="7" fill="#647790"/>
+    <path d="M8 14h31l13 27a17 17 0 0 1-15 25h-9A17 17 0 0 1 12 41Z" fill="url(#lamp)" stroke="#8ba0bd" stroke-width="2"/>
+    <path d="M15 51a16 16 0 0 0 30 0" stroke="#22b8f0" stroke-width="6"/>
+  </g>
+</svg>
