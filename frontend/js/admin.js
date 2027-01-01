@@ -294,6 +294,8 @@
             <td>${fmtMoney(event.price)}</td>
             <td><div class="seat-mini"><strong>${booked}</strong> / ${event.capacity} booked<div class="seat-bar"><span style="width:${percent}%"></span></div></div></td>
             <td><div class="cell-actions">
+              <a class="btn btn-ghost btn-sm" href="event-detail.html?id=${encodeURIComponent(String(event.id))}" target="_blank" rel="noopener noreferrer" aria-label="Open public event page for ${escapeHtml(event.title)}">Open event</a>
+              <button type="button" class="btn btn-secondary btn-sm" data-share-event="${event.id}" aria-label="Copy public booking link for ${escapeHtml(event.title)}">${icon('share', 15)} Copy link</button>
               <button type="button" class="btn btn-secondary btn-sm" data-edit="${event.id}" aria-label="Edit ${escapeHtml(event.title)}">${icon('edit', 15)} Edit</button>
               <button type="button" class="btn btn-ghost btn-sm" data-delete="${event.id}" aria-label="Delete ${escapeHtml(event.title)}" style="color:var(--danger)">${icon('trash', 15)}</button>
             </div></td>
@@ -719,6 +721,19 @@
       if (editButton) {
         const eventToEdit = events.find((item) => Number(item.id) === Number(editButton.dataset.edit));
         if (eventToEdit) openEventForm(eventToEdit);
+        return;
+      }
+
+      const shareEventButton = event.target.closest('[data-share-event]');
+      if (shareEventButton) {
+        const eventId = shareEventButton.dataset.shareEvent;
+        const eventLink = new URL(`event-detail.html?id=${encodeURIComponent(eventId)}`, location.href).href;
+        try {
+          await navigator.clipboard.writeText(eventLink);
+          UI.toast('Public event and booking link copied.', 'success');
+        } catch {
+          UI.toast('Could not copy the event link. Open the event page and copy its address.', 'error');
+        }
         return;
       }
 

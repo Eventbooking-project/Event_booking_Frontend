@@ -26,38 +26,38 @@ The newsletter form currently stores signup requests in the admin contact inbox.
 
 1. **Create the database**
 
-   ```bash
-   createdb event_booking
-   # or in psql: CREATE DATABASE event_booking;
-   ```
+   ```bash
+   createdb event_booking
+   # or in psql: CREATE DATABASE event_booking;
+   ```
 
 2. **Configure the backend.** Set `DATABASE_URL` and a long random `JWT_SECRET` in `backend/.env`:
 
-   ```env
-   DATABASE_URL=postgresql://postgres:YOUR_PASSWORD@localhost:5432/event_booking
-   JWT_SECRET=paste-a-long-random-string-here
-   ```
+   ```env
+   DATABASE_URL=postgresql://postgres:YOUR_PASSWORD@localhost:5432/event_booking
+   JWT_SECRET=paste-a-long-random-string-here
+   ```
 
-   Generate a secret with: `node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"`
+   Generate a secret with: `node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"`
 
 3. **Install dependencies and initialize the database**
 
-   ```bash
-   cd backend
-   npm install
-   npm run db:init
-   ```
+   ```bash
+   cd backend
+   npm install
+   npm run db:init
+   ```
 
-   `db:init` creates or upgrades tables, an admin account and 8 sample events. Use `npm run db:init:empty` to skip sample events. Existing databases can instead apply `db/migrations/001_explore_contact.sql` with `psql -d event_booking -f db/migrations/001_explore_contact.sql`.
+   `db:init` creates or upgrades tables, an admin account and 8 sample events. Use `npm run db:init:empty` to skip sample events. Existing databases can instead apply `db/migrations/001_explore_contact.sql` with `psql -d event_booking -f db/migrations/001_explore_contact.sql`.
 
-   The backend dependencies include Multer for event images and `qrcode` for receipt QR generation.
+   The backend dependencies include Multer for event images and `qrcode` for receipt QR generation.
 
 4. **Start and test**
 
-   ```bash
-   npm start          # or: npm run dev
-   npm test           # focused validation and upload-signature tests
-   ```
+   ```bash
+   npm start          # or: npm run dev
+   npm test           # focused validation and upload-signature tests
+   ```
 
 5. **Open** <http://localhost:3000>. The Node server also serves the frontend.
 
@@ -70,26 +70,27 @@ Event images are stored under `backend/uploads/` and served from `/uploads/`.
 
 ### Using VS Code Live Server instead
 
-You can open the `frontend` folder with Live Server (port 5500). The frontend automatically talks to `http://localhost:3000/api`; set `CORS_ORIGIN` in `.env` to allow that origin. If you change `PORT`, update `API_PORT` in `frontend/js/api.js`.
+You can open the `Event_booking_Frontend/frontend` folder with Live Server (port 5500). The frontend automatically talks to `http://localhost:3000/api`; the backend allows common local development ports by default. For a different frontend origin, set `CORS_ORIGIN` in `backend/.env` to its exact origin (for example, `http://localhost:5500`). If you change the backend `PORT`, update `API_PORT` in `frontend/js/api.js` or define `window.API_BASE_URL` before loading that file.
 
 For phone scanning, serve the site from an HTTPS host reachable by the phone and generate the QR while browsing that same host. For LAN testing, use the computer’s LAN address rather than `localhost`, allow the backend port through the firewall, and configure `CORS_ORIGIN` / `API_BASE_URL` for the reachable addresses. A phone cannot open a QR link containing the computer’s `localhost`.
 
 ## Project structure
 
-```
+
+```text
 event-booking-system/
 ├── frontend/
-│   ├── index.html, explore.html, events.html, event-detail.html, booking.html
-│   ├── about.html, contact.html, 404.html, login.html, register.html, admin.html
-│   ├── css/    style.css, events.css, explore.css, about.css, contact.css, admin.css, responsive.css
-│   ├── js/     api.js, main.js, events.js, explore.js, about.js, contact.js,
-│   │           event-detail.js, booking.js, auth.js, admin.js
-│   └── images/ Bookvent logo and event/hero photography
+│   ├── index.html, explore.html, events.html, event-detail.html, booking.html
+│   ├── about.html, contact.html, 404.html, login.html, register.html, admin.html
+│   ├── css/    style.css, events.css, explore.css, about.css, contact.css, admin.css, responsive.css
+│   ├── js/     api.js, main.js, events.js, explore.js, about.js, contact.js,
+│   │           event-detail.js, booking.js, auth.js, admin.js
+│   └── images/ Bookvent logo and event/hero photography
 ├── backend/
-│   ├── server.js
-│   ├── db/     schema.sql, init.js, migrations/001_explore_contact.sql
-│   └── src/    app.js, config/, controllers/, models/, routes/, middlewares/, utils/
-└── docs/       api-documentation.md, database-design.md
+│   ├── server.js
+│   ├── db/     schema.sql, init.js, migrations/001_explore_contact.sql
+│   └── src/    app.js, config/, controllers/, models/, routes/, middlewares/, utils/
+└── docs/       api-documentation.md, database-design.md
 ```
 
 ## Pages
