@@ -336,10 +336,6 @@
         <div><h4>Explore</h4><ul><li><a href="explore.html">Discover events</a></li><li><a href="events.html">All events</a></li><li><a href="booking.html">My bookings</a></li></ul></div>
         <div><h4>Company</h4><ul><li><a href="about.html">About Bookvent</a></li><li><a href="contact.html">Contact</a></li></ul></div>
         <div><h4>Support</h4><ul><li><a href="contact.html">Help center</a></li><li><a href="login.html">Log in</a></li><li><a href="register.html">Create account</a></li></ul></div>
-        <div><h4>Follow</h4><div class="social-links">
-          <a href="https://www.instagram.com/" aria-label="Instagram">${icon('instagram', 18)}</a>
-          <a href="https://www.facebook.com/" aria-label="Facebook">${icon('facebook', 18)}</a>
-        </div></div>
       </div>
       <div class="footer-bottom">© ${new Date().getFullYear()} ${CONFIG.brand}. All rights reserved.</div>`;
   }

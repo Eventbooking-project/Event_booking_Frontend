@@ -31,8 +31,11 @@
   color: rgba(255, 255, 255, 0.84);
   font-size: 1.12rem;
 }
-.about-story {
-  padding-top: 72px;
+body[data-page="about"] .section {
+  padding: 56px 0 0;
+}
+body[data-page="about"] .why-bookvent {
+  padding-bottom: 56px;
 }
 .story-grid {
   display: grid;
@@ -53,10 +56,21 @@
   gap: 16px;
 }
 .why-card {
+  cursor: pointer;
   padding: 24px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    border-color 0.18s ease;
+}
+.why-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+  border-color: var(--border-strong);
 }
 .why-icon {
   display: grid;
@@ -76,7 +90,7 @@
   color: var(--text-2);
   font-size: 0.94rem;
 }
-.about-numbers {
+body[data-page="about"] .about-numbers {
   padding: 52px 0;
   background: var(--primary-soft);
 }
@@ -88,10 +102,21 @@
 .number-card {
   display: flex;
   flex-direction: column;
+  cursor: pointer;
   padding: 26px;
   border: 1px solid rgba(var(--primary-rgb), 0.12);
   border-radius: var(--radius);
   background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    border-color 0.18s ease;
+}
+.number-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+  border-color: var(--border-strong);
 }
 .number-card strong {
   color: var(--primary);
@@ -114,10 +139,21 @@
   gap: 18px;
 }
 .team-card {
+  cursor: pointer;
   padding: 24px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    border-color 0.18s ease;
+}
+.team-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+  border-color: var(--border-strong);
 }
 .team-avatar {
   display: grid;
@@ -200,6 +236,9 @@
 @media (max-width: 640px) {
   .about-hero {
     padding: 54px 0;
+  }
+  body[data-page="about"] .why-bookvent {
+    padding-bottom: 40px;
   }
   .why-grid,
   .team-grid,

@@ -21,7 +21,6 @@
   async function initHome() {
     const grid = document.getElementById('featured-events');
     const chips = document.getElementById('category-chips');
-    const newsletter = document.getElementById('newsletter-form');
 
     if (Auth.isLoggedIn()) {
       const cta = document.getElementById('cta-btn');
@@ -58,36 +57,6 @@
     };
     load();
 
-    if (newsletter) {
-      newsletter.addEventListener('submit', async (event) => {
-        event.preventDefault();
-        const email = newsletter.elements.email.value.trim();
-        const status = document.getElementById('newsletter-status');
-        const submit = newsletter.querySelector('[type="submit"]');
-        status.textContent = '';
-        if (newsletter.elements.website.value) {
-          status.textContent = 'Please leave the hidden field empty.';
-          return;
-        }
-        submit.disabled = true;
-        submit.classList.add('loading');
-        try {
-          await API.contact.create({
-            name: 'Newsletter subscriber',
-            email,
-            subject: 'Newsletter signup',
-            message: 'Please add this email address to the Bookvent event newsletter.',
-          });
-          newsletter.reset();
-          status.textContent = 'Thanks — your newsletter request has been received.';
-        } catch (err) {
-          status.textContent = err.message;
-        } finally {
-          submit.disabled = false;
-          submit.classList.remove('loading');
-        }
-      });
-    }
   }
 
   /* ----------------------------- Events ----------------------------- */
@@ -99,6 +68,7 @@
     const fCategory = document.getElementById('f-category');
     const fSort = document.getElementById('f-sort');
     const fClear = document.getElementById('f-clear');
+    const sampleEvents = window.BOOKVENT_SAMPLE_EVENTS || [];
 
     const state = {
       search: UI.param('search') || '',
@@ -120,7 +90,14 @@
         cats.data.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('')
       );
       fCategory.value = state.category;
-    } catch { /* the list still works without the category filter */ }
+    } catch {
+      const categories = [...new Set(sampleEvents.map((event) => event.category))].sort();
+      fCategory.insertAdjacentHTML(
+        'beforeend',
+        categories.map((category) => `<option value="${escapeHtml(category)}">${escapeHtml(category)}</option>`).join('')
+      );
+      fCategory.value = state.category;
+    }
 
     const syncUrl = () => {
       const q = new URLSearchParams();
@@ -146,6 +123,34 @@
         <button type="button" class="page-btn" data-page="${meta.page - 1}" ${meta.page <= 1 ? 'disabled' : ''}>${icon('arrowLeft', 16)} Prev</button>
         ${pages.join('')}
         <button type="button" class="page-btn" data-page="${meta.page + 1}" ${meta.page >= meta.totalPages ? 'disabled' : ''}>Next ${icon('arrowRight', 16)}</button>`;
+    }
+
+    function loadSampleEvents() {
+      const term = state.search.toLowerCase();
+      const filtered = sampleEvents.filter((event) => {
+        const matchesCategory = !state.category || event.category === state.category;
+        const matchesTerm = !term || `${event.title} ${event.description} ${event.location}`.toLowerCase().includes(term);
+        return matchesCategory && matchesTerm;
+      });
+      const compareDate = (a, b) => new Date(a.event_date) - new Date(b.event_date);
+      filtered.sort((a, b) => {
+        if (state.sort === 'date_desc') return compareDate(b, a);
+        if (state.sort === 'price_asc') return a.price - b.price || compareDate(a, b);
+        if (state.sort === 'price_desc') return b.price - a.price || compareDate(a, b);
+        return compareDate(a, b);
+      });
+
+      const totalPages = Math.max(1, Math.ceil(filtered.length / LIMIT));
+      state.page = Math.min(state.page, totalPages);
+      const fromIndex = (state.page - 1) * LIMIT;
+      const events = filtered.slice(fromIndex, fromIndex + LIMIT);
+      info.textContent = filtered.length
+        ? `Showing ${fromIndex + 1}–${fromIndex + events.length} of ${filtered.length} sample events. Start the backend to book tickets.`
+        : '';
+      grid.innerHTML = events.length
+        ? events.map(eventCard).join('')
+        : `<div style="grid-column:1/-1">${emptyState({ iconName: 'search', title: 'No events match your search', text: 'Try another keyword or clear the filters.' })}</div>`;
+      renderPager({ page: state.page, totalPages });
     }
 
     async function load({ scroll = false } = {}) {
@@ -183,9 +188,13 @@
         if (scroll) document.querySelector('.toolbar').scrollIntoView({ behavior: 'smooth', block: 'start' });
       } catch (err) {
         if (myRequest !== requestId) return;
-        info.textContent = '';
-        grid.innerHTML = `<div style="grid-column:1/-1">${errorState('retry-events')}</div>`;
-        document.getElementById('retry-events').addEventListener('click', () => load());
+        if (sampleEvents.length) {
+          loadSampleEvents();
+        } else {
+          info.textContent = '';
+          grid.innerHTML = `<div style="grid-column:1/-1">${errorState('retry-events')}</div>`;
+          document.getElementById('retry-events').addEventListener('click', () => load());
+        }
       }
     }
 
