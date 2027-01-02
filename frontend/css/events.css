@@ -199,55 +199,6 @@
   font-size: 0.84rem;
   font-style: normal;
 }
-.newsletter-band {
-  display: grid;
-  grid-template-columns: 1fr minmax(280px, 430px);
-  gap: 30px;
-  align-items: center;
-  padding: 38px 42px;
-  border-radius: var(--radius-lg);
-  color: #fff;
-  background: linear-gradient(
-    125deg,
-    var(--primary),
-    #5143ad 70%,
-    var(--accent-strong) 145%
-  );
-}
-.newsletter-band .eyebrow {
-  color: #ffd2c5;
-}
-.newsletter-band h2 {
-  margin-bottom: 8px;
-  font-size: 1.7rem;
-}
-.newsletter-band p {
-  margin: 0;
-  color: rgba(255, 255, 255, 0.82);
-}
-.newsletter-form {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 8px;
-}
-.newsletter-form input {
-  min-width: 0;
-  padding: 12px 14px;
-  border: 1px solid transparent;
-  border-radius: 11px;
-}
-.newsletter-form #newsletter-status {
-  grid-column: 1 / -1;
-  min-height: 1.3em;
-  font-size: 0.88rem;
-}
-.newsletter-form .honeypot {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-}
 .not-found-page {
   min-height: 56vh;
   display: flex;
@@ -308,6 +259,7 @@
 .event-card {
   display: flex;
   flex-direction: column;
+  cursor: pointer;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 16px;

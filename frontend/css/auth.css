@@ -321,3 +321,77 @@
     padding-top: 24px;
   }
 }
+
+/* Login page: compact form typography and controls. */
+.auth-body[data-page="login"] .auth-card {
+  max-width: 440px;
+  margin-inline: auto;
+  padding: 30px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 16px 40px rgba(22, 26, 51, 0.08);
+}
+
+.auth-body[data-page="login"] .auth-back {
+  gap: 8px;
+  margin-bottom: 20px;
+  font-size: 0.85rem;
+}
+
+.auth-body[data-page="login"] .auth-card h1 {
+  margin-bottom: 4px;
+  font-size: 1.8rem;
+}
+
+.auth-body[data-page="login"] .auth-card > p.muted {
+  margin-bottom: 22px;
+  font-size: 0.92rem;
+}
+
+.auth-body[data-page="login"] .auth-card .field {
+  margin-bottom: 15px;
+}
+
+.auth-body[data-page="login"] .auth-card .field label {
+  margin-bottom: 5px;
+  font-size: 0.85rem;
+}
+
+.auth-body[data-page="login"] .auth-input-wrap input {
+  height: 52px;
+  padding-right: 44px;
+  padding-left: 44px;
+  border-width: 1px;
+  border-radius: 11px;
+  font-size: 0.9rem;
+}
+
+.auth-body[data-page="login"] .auth-input-icon {
+  left: 14px;
+  width: 18px;
+  height: 18px;
+}
+
+.auth-body[data-page="login"] .auth-input-wrap .toggle-pass {
+  right: 8px;
+}
+
+.auth-body[data-page="login"] .auth-card .btn-lg {
+  min-height: 52px;
+  margin-top: 4px;
+  border-radius: 11px;
+  font-size: 0.92rem;
+}
+
+.auth-body[data-page="login"] .auth-switch {
+  margin-top: 17px;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 480px) {
+  .auth-body[data-page="login"] .auth-card {
+    padding: 24px 20px;
+    border-radius: 16px;
+  }
+}

@@ -7,7 +7,9 @@
   UI.onReady(async () => {
     const root = document.getElementById('event-root');
     const { escapeHtml, icon, fmtDate, fmtTime, fmtMoney } = UI;
-    const id = Number(UI.param('id'));
+    const rawId = UI.param('id');
+    const sampleEvent = (window.BOOKVENT_SAMPLE_EVENTS || []).find((event) => event.id === rawId);
+    const id = Number(rawId);
 
     const notFound = () => {
       root.innerHTML = UI.emptyState({
@@ -18,7 +20,7 @@
       });
     };
 
-    if (!Number.isInteger(id) || id < 1) return notFound();
+    if (!sampleEvent && (!Number.isInteger(id) || id < 1)) return notFound();
 
     root.innerHTML = `
       <div class="skeleton" style="height:360px;border-radius:22px"></div>
@@ -28,18 +30,22 @@
       </div>`;
 
     let ev;
-    try {
-      ev = (await API.events.get(id)).data;
-    } catch (err) {
-      if (err.status === 404) return notFound();
-      root.innerHTML = UI.emptyState({
-        iconName: 'alert',
-        title: 'We couldn’t load this event',
-        text: err.message,
-        actionHtml: '<button type="button" class="btn btn-primary" id="retry-event">Try again</button>',
-      });
-      document.getElementById('retry-event').addEventListener('click', () => location.reload());
-      return;
+    if (sampleEvent) {
+      ev = sampleEvent;
+    } else {
+      try {
+        ev = (await API.events.get(id)).data;
+      } catch (err) {
+        if (err.status === 404) return notFound();
+        root.innerHTML = UI.emptyState({
+          iconName: 'alert',
+          title: 'We couldn’t load this event',
+          text: err.message,
+          actionHtml: '<button type="button" class="btn btn-primary" id="retry-event">Try again</button>',
+        });
+        document.getElementById('retry-event').addEventListener('click', () => location.reload());
+        return;
+      }
     }
 
     document.title = `${ev.title} · Bookvent`;
@@ -55,7 +61,7 @@
     const seats = UI.seatsInfo(ev);
     const ended = UI.isEnded(ev);
     const soldOut = ev.available_seats <= 0;
-    const bookable = !ended && !soldOut;
+    const bookable = !ev.is_sample && !ended && !soldOut;
     const maxQty = Math.min(UI.CONFIG.maxTickets, ev.available_seats);
     const filled = ev.capacity > 0 ? Math.round(((ev.capacity - ev.available_seats) / ev.capacity) * 100) : 0;
     const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ev.location)}`;
@@ -139,8 +145,8 @@
             <p class="book-note">${Auth.isLoggedIn() ? 'You can cancel before the event starts.' : 'You’ll be asked to log in to finish booking.'}</p>
           ` : `
             <div class="book-row"></div>
-            <button type="button" class="btn btn-secondary btn-lg btn-block" disabled>${ended ? 'This event has ended' : 'Sold out'}</button>
-            <p class="book-note"><a href="explore.html">Explore other events</a></p>
+            <button type="button" class="btn btn-secondary btn-lg btn-block" disabled>${ev.is_sample ? 'Sample event' : ended ? 'This event has ended' : 'Sold out'}</button>
+            <p class="book-note">${ev.is_sample ? 'This example can be booked when the event API is connected.' : '<a href="explore.html">Explore other events</a>'}</p>
           `}
         </aside>
       </div>`;

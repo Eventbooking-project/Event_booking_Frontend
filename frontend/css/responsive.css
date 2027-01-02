@@ -121,10 +121,6 @@
   .testimonial-grid {
     grid-template-columns: 1fr;
   }
-  .newsletter-band {
-    grid-template-columns: 1fr;
-    padding: 28px 22px;
-  }
   .hero {
     padding: 64px 0 72px;
   }
@@ -186,6 +182,12 @@
   }
   .section {
     padding-top: 40px;
+  }
+  body[data-page="about"] .section {
+    padding: 40px 0 0;
+  }
+  body[data-page="about"] .about-numbers {
+    padding: 40px 0;
   }
   .section-head {
     flex-direction: column;
@@ -254,12 +256,6 @@
   }
   .featured-slider {
     grid-auto-columns: minmax(270px, 84vw);
-  }
-  .newsletter-form {
-    grid-template-columns: 1fr;
-  }
-  .newsletter-form .btn {
-    width: 100%;
   }
   .back-to-top {
     right: 16px;
